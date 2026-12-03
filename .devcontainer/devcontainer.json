@@ -1,0 +1,19 @@
+{
+  "name": "playwright-interview",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "forwardPorts": [3000, 3001, 9323, 8080],
+  "portsAttributes": {
+    "3000": { "label": "comment-app" },
+    "3001": { "label": "stub-app" },
+    "9323": { "label": "playwright-report" },
+    "8080": { "label": "playwright-ui" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vsliveshare.vsliveshare",
+        "ms-playwright.playwright"
+      ]
+    }
+  }
+}

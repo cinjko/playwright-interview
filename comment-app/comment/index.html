@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leave a comment</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 480px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+      .form-control {
+        padding: 8px;
+        font: inherit;
+      }
+      .btn {
+        padding: 8px 16px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .btn:disabled {
+        cursor: wait;
+      }
+      .alert-success {
+        margin-top: 16px;
+        padding: 12px;
+        background: #e6f4ea;
+        color: #1e4620;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Leave a comment</h1>
+
+    <form id="comment-form" class="comment-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" class="form-control" type="text" required />
+      </div>
+
+      <div class="form-group">
+        <label for="comment">Comment</label>
+        <textarea id="comment" name="comment" class="form-control" rows="4" required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Send</button>
+    </form>
+
+    <div id="success-message" class="alert-success" role="status" hidden>
+      Your comment has been sent successfully.
+    </div>
+
+    <script>
+      const form = document.getElementById('comment-form');
+      const message = document.getElementById('success-message');
+      const button = form.querySelector('button[type="submit"]');
+
+      // The submit event fires only when the HTML validation (required) passes.
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        message.hidden = true;
+        button.disabled = true;
+
+        // Fake "send": the data goes nowhere, we only wait a little.
+        setTimeout(() => {
+          form.reset();
+          button.disabled = false;
+          message.hidden = false;
+        }, 500);
+      });
+    </script>
+  </body>
+</html>

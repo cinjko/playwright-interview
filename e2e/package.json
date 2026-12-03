@@ -1,0 +1,16 @@
+{
+  "name": "e2e-tests",
+  "scripts": {
+    "setup": "npm ci && playwright install --with-deps chromium",
+    "report": "playwright show-report",
+    "serve": "http-server ../comment-app -p 3000 -c-1 --silent",
+    "serve-stub": "http-server ../stub-app -p 3001 -c-1 --silent"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^26.6.11",
+    "http-server": "14.1.1"
+  },
+  "private": true
+}
